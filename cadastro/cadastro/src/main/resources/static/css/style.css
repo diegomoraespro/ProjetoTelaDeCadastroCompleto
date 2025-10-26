@@ -1,0 +1,110 @@
+
+/* 1. Variáveis e reset */
+:root{
+	--primary: #4f46e5; /* tom roxo/azulado */
+	--primary-hover: #3730a3;
+	--error: #dc3545;
+	--success: #16a34a;
+	--bg: #f5f7fb;
+	--card: #ffffff;
+	--text: #111827;
+	--muted: #6b7280;
+	--border: #d1d5db;
+	--input-bg: #fff;
+	--radius: 10px;
+	--shadow: 0 6px 24px rgba(15,23,42,0.06);
+	--trans: 180ms;
+	--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,:before,:after{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	font-family:var(--font-family);
+	background:var(--bg);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	padding:2rem;
+}
+
+/* 2. Card */
+.card{
+	width:100%;
+	max-width:760px;
+	background:var(--card);
+	border-radius:var(--radius);
+	padding:28px;
+	box-shadow:var(--shadow);
+}
+
+/* 3. Tipografia */
+#title{margin:0 0 6px;text-align:left}
+.lead{margin:0 0 18px;color:var(--muted)}
+label{display:block;margin-bottom:6px;font-weight:600;font-size:0.95rem}
+
+/* 4. Form grid */
+#registerForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+
+/* 5. Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="date"],
+input[type="file"],
+select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--input-bg);font-size:14px;color:var(--text);transition:box-shadow var(--trans),border-color var(--trans)}
+
+::placeholder{color:var(--muted)}
+
+input:focus-visible{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229,0.08)}
+
+/* 6. Erros e mensagens */
+.error{font-size:13px;color:var(--error);margin-top:6px;display:block}
+#formMessage{font-size:14px;font-weight:600}
+#formMessage.success{color:var(--success)}
+#formMessage.error{color:var(--error)}
+
+/* 7. Fields wrapper (optional utility) */
+.field-row{display:flex;align-items:center;gap:12px}
+.field-row .avatar-preview{flex-shrink:0}
+.field-error input{border-color:var(--error);box-shadow:0 0 0 4px rgba(220,53,69,0.06)}
+
+/* 8. Date specifics */
+input[type="date"]{-webkit-appearance:none;-moz-appearance:none;appearance:none}
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field{color:var(--muted)}
+
+/* 9. Avatar preview (padronizado para 84px) */
+.avatar-preview{width:84px;height:84px;border-radius:12px;background:var(--border);display:grid;place-items:center;color:var(--muted);font-size:12px;overflow:hidden}
+.avatar-preview img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* file input button styling */
+input[type="file"]::file-selector-button{padding:8px 12px;border:0;border-radius:6px;background:var(--primary);color:#fff;font-weight:600;cursor:pointer}
+input[type="file"]::file-selector-button:hover{background:var(--primary-hover)}
+
+/* 10. Buttons */
+.actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.actions > div:first-child{display:flex;gap:12px}
+button{padding:10px 14px;border-radius:8px;border:0;font-weight:700;cursor:pointer;transition:background-color var(--trans),transform 80ms}
+button[type="submit"]{background:var(--primary);color:#fff}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+button:active{transform:scale(.99)}
+
+/* 11. Responsividade */
+@media (max-width:640px){
+	body{padding:16px}
+	.card{padding:20px}
+	#registerForm{grid-template-columns:1fr;gap:12px}
+	.actions{flex-direction:column;align-items:stretch}
+	.actions > div:first-child{flex-direction:column}
+}
+
+

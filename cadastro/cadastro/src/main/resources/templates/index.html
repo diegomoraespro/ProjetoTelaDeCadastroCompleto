@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Cadastro de Usuário</title>
+	<link rel="stylesheet" href="css/style.css">
+	
+</head>
+<body>
+	<main class="card" aria-labelledby="title">
+		<h1 id="title">Cadastro de Usuário</h1>
+		<p class="lead">Preencha os dados abaixo para criar sua conta.</p>
+
+		<form action="/usuario" method="post" id="registerForm" novalidate>
+			<div class="full">
+				<label for="name">Nome completo</label>
+				<input id="name" name="nomeCompleto" type="text" required placeholder="Ex: Leonardo Solar">
+				<div class="error" id="nameError" aria-live="polite"></div>
+			</div>
+
+			<div>
+				<label for="username">Nome de usuário</label>
+				<input id="username" name="nomeDeUsuario" type="text" required placeholder="Leonardo">
+				<div class="error" id="usernameError" aria-live="polite"></div>
+			</div>
+
+			<div>
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" required placeholder="leonardosolar@exemplo.com">
+				<div class="error" id="emailError" aria-live="polite"></div>
+			</div>
+
+			<div>
+				<label for="password">Senha</label>
+				<input id="password" name="senha" type="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+				<div class="error" id="passwordError" aria-live="polite"></div>
+			</div>
+
+			<div>
+				<label for="confirmPassword">Confirmar senha</label>
+				<input id="confirmPassword" name="confirmarSenha" type="password" required placeholder="Repita a senha">
+				<div class="error" id="confirmPasswordError" aria-live="polite"></div>
+			</div>
+
+			<div>
+				<label for="phone">Telefone</label>
+				<input id="phone" name="telefone" type="tel" placeholder="(11) 11111-1111" pattern="\(\d{2}\)\s?\d{4,5}-?\d{4}">
+				<div class="error" id="phoneError" aria-live="polite"></div>
+			</div>
+
+			<div class="date-wrapper">
+			<label for="dob">Data de nascimento</label>
+			<input id="dob" name="dataNascimento" type="date">
+			<span id="dobError" class="error"></span>
+            </div>
+
+			<div class="full">
+				<label for="bio">Biografia (opcional)</label>
+				<input id="bio" name="biografia" type="text" placeholder="Uma frase sobre você">
+			</div>
+
+
+			<div class="full" style="display:flex;align-items:center;gap:10px;margin-top:6px">
+				<input id="terms" name="termos" type="checkbox" required>
+				<label for="terms" style="margin:0">Eu concordo com os termos de uso</label>
+				<div class="error" id="termsError" aria-live="polite"></div>
+			</div>
+
+			<div class="actions">
+				<div>
+					<button type="submit" name="salvar" >Criar conta</button>
+					<button type="button" class="btn-secondary" id="resetBtn">Limpar</button>
+				</div>
+				<div id="formMessage" aria-live="polite"></div>
+			</div>
+		</form>
+	</main>
+    <script src="js/script.js"></script>
+</body>
+</html>
